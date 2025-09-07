@@ -247,6 +247,18 @@ class PurchaseController extends Controller
         $business_locations = BusinessLocation::forDropdown($business_id, false, true);
         $bl_attributes = $business_locations['attributes'];
         $business_locations = $business_locations['locations'];
+        
+        // Get user's permitted locations to auto-select the location
+        $permitted_locations = auth()->user()->permitted_locations();
+        $auto_select_location = null;
+        $disable_location_selection = false;
+        
+        if ($permitted_locations != 'all' && is_array($permitted_locations) && count($permitted_locations) > 0) {
+            // Auto-select the first permitted location for the user
+            $auto_select_location = $permitted_locations[0];
+            // Completely disable location selection for users with limited access
+            $disable_location_selection = true;
+        }
 
         $currency_details = $this->transactionUtil->purchaseCurrencyDetails($business_id);
 
@@ -279,7 +291,7 @@ class PurchaseController extends Controller
         $common_settings = ! empty(session('business.common_settings')) ? session('business.common_settings') : [];
 
         return view('purchase.create')
-            ->with(compact('taxes', 'orderStatuses', 'business_locations', 'currency_details', 'default_purchase_status', 'customer_groups', 'types', 'shortcuts', 'payment_line', 'payment_types', 'accounts', 'bl_attributes', 'common_settings'));
+            ->with(compact('taxes', 'orderStatuses', 'business_locations', 'currency_details', 'default_purchase_status', 'customer_groups', 'types', 'shortcuts', 'payment_line', 'payment_types', 'accounts', 'bl_attributes', 'auto_select_location', 'disable_location_selection', 'common_settings'));
     }
 
     /**

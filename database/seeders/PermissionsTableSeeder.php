@@ -34,6 +34,7 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'product.create'],
             ['name' => 'product.update'],
             ['name' => 'product.delete'],
+            ['name' => 'product.view_all_branch_stock'],
 
             ['name' => 'purchase.view'],
             ['name' => 'purchase.create'],

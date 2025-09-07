@@ -54,7 +54,49 @@
 <!-- /.content -->
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
+   <style>
+   /* Fix Select2 dropdown text visibility */
+   .select2-dropdown .select2-results__option {
+       color: #333 !important;
+       background-color: #fff !important;
+   }
+   .select2-dropdown .select2-results__option--highlighted {
+       color: #fff !important;
+       background-color: #337ab7 !important;
+   }
+   .select2-dropdown .select2-results__option[aria-selected="true"] {
+       color: #fff !important;
+       background-color: #337ab7 !important;
+   }
+   /* Fix Select2 selection container text */
+   .select2-container--default .select2-selection--single .select2-selection__rendered {
+       color: #333 !important;
+       background-color: #fff !important;
+   }
+   .select2-container--default .select2-selection--single {
+       background-color: #fff !important;
+       border: 1px solid #d2d6de !important;
+   }
+   .select2-container--default.select2-container--focus .select2-selection--single {
+       border: 1px solid #3c8dbc !important;
+   }
+   /* Fix Select2 search input field */
+   .select2-search--dropdown .select2-search__field {
+       color: #333 !important;
+       background-color: #fff !important;
+       border: 1px solid #d2d6de !important;
+   }
+   .select2-search--dropdown .select2-search__field:focus {
+       background-color: #fff !important;
+       border-color: #3c8dbc !important;
+       outline: none !important;
+   }
+   </style>
    <script type="text/javascript">
         $(document).ready( function(){
             load_stock_history($('#variation_id').val(), $('#location_id').val());

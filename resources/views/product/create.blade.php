@@ -104,10 +104,11 @@
         $default_location = array_key_first($business_locations->toArray());
         }
         @endphp
-        <div class="col-sm-4">
+        <div class="col-sm-4" style="display: none;">
             <div class="form-group">
-                {!! Form::label('product_locations', __('business.business_locations') . ':') !!} @show_tooltip(__('lang_v1.product_location_help'))
-                {!! Form::select('product_locations[]', $business_locations, $default_location, ['class' => 'form-control select2', 'multiple', 'id' => 'product_locations']); !!}
+                {!! Form::label('product_locations', __('business.business_locations') . ':') !!}
+                {!! Form::select('product_locations[]', $business_locations, null, ['class' => 'form-control select2', 'multiple', 'id' => 'product_locations']); !!}
+                <p class="help-block"><i>@lang('lang_v1.centralized_location_help')</i></p>
             </div>
         </div>
 
@@ -119,7 +120,13 @@
                 <br>
                 <label>
                     {!! Form::checkbox('enable_stock', 1, !empty($duplicate_product) ? $duplicate_product->enable_stock : true, ['class' => 'input-icheck', 'id' => 'enable_stock']); !!} <strong>@lang('product.manage_stock')</strong>
-                </label>@show_tooltip(__('tooltip.enable_stock')) <p class="help-block"><i>@lang('product.enable_stock_help')</i></p>
+                </label>@show_tooltip(__('tooltip.enable_stock')) 
+                <p class="help-block"><i>@lang('product.enable_stock_help')</i></p>
+                <div class="alert alert-info" style="margin-top: 10px;">
+                    <i class="fa fa-info-circle"></i> <strong>@lang('lang_v1.centralized_inventory_note_title')</strong><br>
+                    <small>@lang('lang_v1.centralized_inventory_note')</small><br>
+                    <small><strong>@lang('lang_v1.auto_location_assignment')</strong></small>
+                </div>
             </div>
         </div>
         <div class="col-sm-4 @if(!empty($duplicate_product) && $duplicate_product->enable_stock == 0) hide @endif" id="alert_quantity_div">
@@ -327,14 +334,14 @@
         <div class="col-sm-4 @if(!session('business.enable_price_tax')) hide @endif">
             <div class="form-group">
                 {!! Form::label('tax', __('product.applicable_tax') . ':') !!}
-                {!! Form::select('tax', $taxes, !empty($duplicate_product->tax) ? $duplicate_product->tax : null, ['placeholder' => __('messages.please_select'), 'class' => 'form-control select2'], $tax_attributes); !!}
+                {!! Form::select('tax', $taxes, !empty($duplicate_product->tax) ? $duplicate_product->tax : $vat_tax_id, ['placeholder' => __('messages.please_select'), 'class' => 'form-control select2'], $tax_attributes); !!}
             </div>
         </div>
 
         <div class="col-sm-4 @if(!session('business.enable_price_tax')) hide @endif">
             <div class="form-group">
                 {!! Form::label('tax_type', __('product.selling_price_tax_type') . ':*') !!}
-                {!! Form::select('tax_type', ['inclusive' => __('product.inclusive'), 'exclusive' => __('product.exclusive')], !empty($duplicate_product->tax_type) ? $duplicate_product->tax_type : 'exclusive',
+                {!! Form::select('tax_type', ['inclusive' => __('product.inclusive'), 'exclusive' => __('product.exclusive')], !empty($duplicate_product->tax_type) ? $duplicate_product->tax_type : 'inclusive',
                 ['class' => 'form-control select2', 'required']); !!}
             </div>
         </div>
@@ -368,7 +375,9 @@
                     @endif
 
                     @can('product.opening_stock')
-                    <button id="opening_stock_button" @if(!empty($duplicate_product) && $duplicate_product->enable_stock == 0) disabled @endif type="submit" value="submit_n_add_opening_stock" class="tw-dw-btn tw-dw-btn-lg tw-text-white bg-purple submit_product_form">@lang('lang_v1.save_n_add_opening_stock')</button>
+                    <button id="opening_stock_button" @if(!empty($duplicate_product) && $duplicate_product->enable_stock == 0) disabled @endif type="submit" value="submit_n_add_opening_stock" class="tw-dw-btn tw-dw-btn-lg tw-text-white bg-purple submit_product_form" title="@lang('lang_v1.centralized_inventory_note')">
+                        <i class="fa fa-plus-circle"></i> @lang('lang_v1.save_n_add_opening_stock')
+                    </button>
                     @endcan
 
                     <button type="submit" value="save_n_add_another" class="tw-dw-btn tw-dw-btn-lg bg-maroon submit_product_form">@lang('lang_v1.save_n_add_another')</button>
@@ -384,6 +393,10 @@
 </section>
 <!-- /.content -->
 
+@endsection
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
 @endsection
 
 @section('javascript')

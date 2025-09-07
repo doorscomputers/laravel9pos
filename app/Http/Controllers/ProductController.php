@@ -81,11 +81,16 @@ class ProductController extends Controller
                 ->leftJoin('categories as c2', 'products.sub_category_id', '=', 'c2.id')
                 ->leftJoin('tax_rates', 'products.tax', '=', 'tax_rates.id')
                 ->join('variations as v', 'v.product_id', '=', 'products.id')
-                ->leftJoin('variation_location_details as vld', function ($join) use ($permitted_locations) {
+                ->leftJoin('variation_location_details as vld', function ($join) use ($location_id, $permitted_locations) {
                     $join->on('vld.variation_id', '=', 'v.id');
-                    if ($permitted_locations != 'all') {
-                        $join->whereIn('vld.location_id', $permitted_locations);
+                    if (!empty($location_id)) {
+                        // User selected a specific location filter
+                        $join->where('vld.location_id', $location_id);
+                    } elseif ($permitted_locations != 'all' && is_array($permitted_locations) && count($permitted_locations) > 0) {
+                        // User has limited locations - show only first permitted location stock
+                        $join->where('vld.location_id', $permitted_locations[0]);
                     }
+                    // If permitted_locations == 'all' and no filter, sum all locations (current behavior)
                 })
                 ->whereNull('v.deleted_at')
                 ->where('products.business_id', $business_id)
@@ -193,8 +198,16 @@ class ProductController extends Controller
             return Datatables::of($products)
                 ->addColumn(
                     'product_locations',
-                    function ($row) {
-                        return $row->product_locations->implode('name', ', ');
+                    function ($row) use ($permitted_locations) {
+                        if ($permitted_locations == 'all') {
+                            return $row->product_locations->implode('name', ', ');
+                        } else {
+                            // Filter locations to show only user's permitted locations
+                            $user_locations = $row->product_locations->filter(function ($location) use ($permitted_locations) {
+                                return in_array($location->id, $permitted_locations);
+                            });
+                            return $user_locations->implode('name', ', ');
+                        }
                     }
                 )
                 ->editColumn('category', '{{$category}} @if(!empty($sub_category))<br/> -- {{$sub_category}}@endif')
@@ -420,8 +433,11 @@ class ProductController extends Controller
         //product screen view from module
         $pos_module_data = $this->moduleUtil->getModuleData('get_product_screen_top_view');
 
+        // Get VAT tax rate ID for default selection
+        $vat_tax_id = TaxRate::where('business_id', $business_id)->where('name', 'like', '%VAT%')->first()?->id;
+
         return view('product.create')
-            ->with(compact('categories', 'brands', 'units', 'taxes', 'barcode_types', 'default_profit_percent', 'tax_attributes', 'barcode_default', 'business_locations', 'duplicate_product', 'sub_categories', 'rack_details', 'selling_price_group_count', 'module_form_parts', 'product_types', 'common_settings', 'warranties', 'pos_module_data'));
+            ->with(compact('categories', 'brands', 'units', 'taxes', 'barcode_types', 'default_profit_percent', 'tax_attributes', 'barcode_default', 'business_locations', 'duplicate_product', 'sub_categories', 'rack_details', 'selling_price_group_count', 'module_form_parts', 'product_types', 'common_settings', 'warranties', 'pos_module_data', 'vat_tax_id'));
     }
 
     private function product_types()
@@ -506,6 +522,16 @@ class ProductController extends Controller
 
             //Add product locations
             $product_locations = $request->input('product_locations');
+            
+            // If no locations specified, assign to all business locations for centralized workflow
+            if (empty($product_locations)) {
+                $all_locations = BusinessLocation::where('business_id', $business_id)
+                                                ->where('is_active', 1)
+                                                ->pluck('id')
+                                                ->toArray();
+                $product_locations = $all_locations;
+            }
+            
             if (! empty($product_locations)) {
                 $product->product_locations()->sync($product_locations);
             }
@@ -784,8 +810,16 @@ class ProductController extends Controller
             event(new ProductsCreatedOrModified($product, 'updated'));
 
             //Add product locations
-            $product_locations = ! empty($request->input('product_locations')) ?
-                                $request->input('product_locations') : [];
+            $product_locations = $request->input('product_locations');
+            
+            // If no locations specified, assign to all business locations for centralized workflow
+            if (empty($product_locations)) {
+                $all_locations = BusinessLocation::where('business_id', $business_id)
+                                                ->where('is_active', 1)
+                                                ->pluck('id')
+                                                ->toArray();
+                $product_locations = $all_locations;
+            }
 
             $permitted_locations = auth()->user()->permitted_locations();
             //If not assigned location exists don't remove it
@@ -1463,21 +1497,26 @@ class ProductController extends Controller
 
         $default_profit_percent = Business::where('id', $business_id)->value('default_profit_percent');
 
-        $locations = BusinessLocation::forDropdown($business_id);
+        // For product creation, always show ALL business locations so products can be created for all branches
+        // This bypasses user permission filtering
+        $locations = BusinessLocation::forDropdown($business_id, false, false, true, false);
 
         $enable_expiry = request()->session()->get('business.enable_product_expiry');
         $enable_lot = request()->session()->get('business.enable_lot_number');
 
         $module_form_parts = $this->moduleUtil->getModuleData('product_form_part');
 
-        //Get all business locations
-        $business_locations = BusinessLocation::forDropdown($business_id);
+        //Get all business locations - show all for product creation
+        $business_locations = BusinessLocation::forDropdown($business_id, false, false, true, false);
 
         $common_settings = session()->get('business.common_settings');
         $warranties = Warranty::forDropdown($business_id);
 
+        // Get VAT tax rate ID for default selection
+        $vat_tax_id = TaxRate::where('business_id', $business_id)->where('name', 'like', '%VAT%')->first()?->id;
+
         return view('product.partials.quick_add_product')
-                ->with(compact('categories', 'brands', 'units', 'taxes', 'barcode_types', 'default_profit_percent', 'tax_attributes', 'product_name', 'locations', 'product_for', 'enable_expiry', 'enable_lot', 'module_form_parts', 'business_locations', 'common_settings', 'warranties'));
+                ->with(compact('categories', 'brands', 'units', 'taxes', 'barcode_types', 'default_profit_percent', 'tax_attributes', 'product_name', 'locations', 'product_for', 'enable_expiry', 'enable_lot', 'module_form_parts', 'business_locations', 'common_settings', 'warranties', 'vat_tax_id'));
     }
 
     /**
@@ -1578,6 +1617,16 @@ class ProductController extends Controller
 
             //Add product locations
             $product_locations = $request->input('product_locations');
+            
+            // If no locations specified, assign to all business locations for centralized workflow
+            if (empty($product_locations)) {
+                $all_locations = BusinessLocation::where('business_id', $business_id)
+                                                ->where('is_active', 1)
+                                                ->pluck('id')
+                                                ->toArray();
+                $product_locations = $all_locations;
+            }
+            
             if (! empty($product_locations)) {
                 $product->product_locations()->sync($product_locations);
             }

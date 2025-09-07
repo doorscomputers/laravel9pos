@@ -15,7 +15,8 @@ $(document).ready(function() {
                 response: function(event, ui) {
                     if (ui.content.length == 1) {
                         ui.item = ui.content[0];
-                        if (ui.item.qty_available > 0 && ui.item.enable_stock == 1) {
+                        // For stock adjustments, allow selection even if qty is 0
+                        if (ui.item.enable_stock == 1) {
                             $(this)
                                 .data('ui-autocomplete')
                                 ._trigger('select', 'autocompleteselect', ui);
@@ -26,35 +27,32 @@ $(document).ready(function() {
                     }
                 },
                 focus: function(event, ui) {
-                    if (ui.item.qty_available <= 0) {
+                    // Allow focus on all products with stock management enabled
+                    if (ui.item.enable_stock != 1) {
                         return false;
                     }
                 },
                 select: function(event, ui) {
-                    if (ui.item.qty_available > 0) {
+                    // For stock adjustments, allow selection even if qty is 0
+                    if (ui.item.enable_stock == 1) {
                         $(this).val(null);
                         stock_adjustment_product_row(ui.item.variation_id);
                     } else {
-                        alert(LANG.out_of_stock);
+                        alert(LANG.product_stock_management_disabled || 'Stock management is disabled for this product');
                     }
                 },
             })
             .autocomplete('instance')._renderItem = function(ul, item) {
-            if (item.qty_available <= 0) {
-                var string = '<li class="ui-state-disabled">' + item.name;
-                if (item.type == 'variable') {
-                    string += '-' + item.variation;
-                }
-                string += ' (' + item.sub_sku + ') (Out of stock) </li>';
-                return $(string).appendTo(ul);
-            } else if (item.enable_stock != 1) {
+            if (item.enable_stock != 1) {
                 return ul;
             } else {
                 var string = '<div>' + item.name;
                 if (item.type == 'variable') {
                     string += '-' + item.variation;
                 }
-                string += ' (' + item.sub_sku + ') </div>';
+                // Show current stock quantity for reference
+                var qty = item.qty_available ? parseFloat(item.qty_available).toFixed(2) : '0.00';
+                string += ' (' + item.sub_sku + ') - Current Stock: ' + qty + '</div>';
                 return $('<li>')
                     .append(string)
                     .appendTo(ul);

@@ -166,6 +166,11 @@
         {!! Form::close() !!}
     </section>
 @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
     <script src="{{ asset('js/stock_transfer.js?v=' . $asset_v) }}"></script>
     <script type="text/javascript">

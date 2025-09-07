@@ -368,6 +368,14 @@
           <div class="col-md-12">
             <div class="checkbox">
               <label>
+                {!! Form::checkbox('permissions[]', 'product.view_all_branch_stock', false, 
+                [ 'class' => 'input-icheck']); !!} {{ __( 'lang_v1.all_branch_stock' ) }}
+              </label>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="checkbox">
+              <label>
                 {!! Form::checkbox('permissions[]', 'view_purchase_price', false,['class' => 'input-icheck']); !!}
                 {{ __('lang_v1.view_purchase_price') }}
               </label>
@@ -1669,4 +1677,8 @@
     @endcomponent
 </section>
 <!-- /.content -->
+@endsection
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
 @endsection

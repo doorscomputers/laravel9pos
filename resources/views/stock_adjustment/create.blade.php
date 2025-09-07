@@ -26,11 +26,15 @@
                 <div class="col-sm-3">
                     <div class="form-group">
                         {!! Form::label('location_id', __('purchase.business_location') . ':*') !!}
-                        {!! Form::select('location_id', $business_locations, null, [
+                        {!! Form::select('location_id', $business_locations, $default_location ?? null, [
                             'class' => 'form-control select2',
                             'placeholder' => __('messages.please_select'),
                             'required',
+                            'disabled' => $disable_location_selection ?? false,
                         ]) !!}
+                        @if($disable_location_selection ?? false)
+                            {!! Form::hidden('location_id', $default_location ?? null) !!}
+                        @endif
                     </div>
                 </div>
                 <div class="col-sm-3">
@@ -56,8 +60,8 @@
                         {!! Form::select(
                             'adjustment_type',
                             ['normal' => __('stock_adjustment.normal'), 'abnormal' => __('stock_adjustment.abnormal')],
-                            null,
-                            ['class' => 'form-control select2', 'placeholder' => __('messages.please_select'), 'required'],
+                            'normal',
+                            ['class' => 'form-control select2', 'required'],
                         ) !!}
                     </div>
                 </div>
@@ -76,7 +80,7 @@
                                 'class' => 'form-control',
                                 'id' => 'search_product_for_srock_adjustment',
                                 'placeholder' => __('stock_adjustment.search_product'),
-                                'disabled',
+                                'disabled' => !($default_location ?? false),
                             ]) !!}
                         </div>
                     </div>
@@ -153,10 +157,22 @@
         {!! Form::close() !!}
     </section>
 @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
     <script src="{{ asset('js/stock_adjustment.js?v=' . $asset_v) }}"></script>
     <script type="text/javascript">
         __page_leave_confirmation('#stock_adjustment_form');
+        
+        // Enable search product field if location is already selected (for users with limited access)
+        $(document).ready(function() {
+            if ($('#location_id').val()) {
+                $('#search_product_for_srock_adjustment').removeAttr('disabled');
+            }
+        });
     </script>
 @endsection
 

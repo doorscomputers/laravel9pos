@@ -176,3 +176,7 @@
 </section>
 <!-- /.content -->
 @endsection
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection

@@ -31,6 +31,8 @@
 
     @include('layouts.partials.css')
     
+    {{-- Global Responsive CSS for ALL pages --}}
+    @include('layouts.partials.global_responsive_css')
 
     @include('layouts.partials.extracss')
 
@@ -83,7 +85,7 @@
             <div id="app">
                 @yield('vue')
             </div>
-            <div class="tw-flex-1 tw-overflow-y-auto tw-h-screen" id="scrollable-container">
+            <div class="tw-flex-1" id="scrollable-container">
                 @yield('content')
                 @if (!$pos_layout)
                 
@@ -173,8 +175,63 @@
         margin: 2px;
     }
 
-    #scrollable-container{
-        position:relative;
+    /* Force scrollbar to always be visible */
+    #scrollable-container {
+        position: relative !important;
+        max-height: calc(100vh - 120px) !important;
+        overflow-y: scroll !important; /* Always show scrollbar */
+        overflow-x: hidden !important;
+        min-height: 400px !important;
+    }
+    
+    /* Webkit browsers (Chrome, Safari, Edge) */
+    #scrollable-container::-webkit-scrollbar {
+        width: 16px !important;
+        background: #f1f1f1 !important;
+    }
+
+    #scrollable-container::-webkit-scrollbar-track {
+        background: #f1f1f1 !important;
+        border-radius: 8px !important;
+        box-shadow: inset 0 0 4px rgba(0,0,0,0.1) !important;
+    }
+
+    #scrollable-container::-webkit-scrollbar-thumb {
+        background: #888 !important;
+        border-radius: 8px !important;
+        border: 2px solid #f1f1f1 !important;
+        box-shadow: inset 0 0 4px rgba(0,0,0,0.2) !important;
+    }
+
+    #scrollable-container::-webkit-scrollbar-thumb:hover {
+        background: #555 !important;
+    }
+
+    #scrollable-container::-webkit-scrollbar-thumb:active {
+        background: #333 !important;
+    }
+    
+    /* For Firefox */
+    #scrollable-container {
+        scrollbar-width: auto !important;
+        scrollbar-color: #888 #f1f1f1 !important;
+    }
+    
+    /* Ensure content has enough height to be scrollable */
+    .content {
+        min-height: calc(100vh - 80px) !important;
+        padding-bottom: 50px !important;
+    }
+    
+    /* Additional fixes for body overflow */
+    body {
+        overflow-x: hidden !important;
+        overflow-y: hidden !important; /* Only show scrollbar in the container */
+    }
+    
+    html {
+        overflow-x: hidden !important;
+        overflow-y: hidden !important;
     }
     
 

@@ -33,52 +33,52 @@
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('city', __( 'business.city' ) . ':*') !!}
-                        {!! Form::text('city', null, ['class' => 'form-control', 'placeholder' => __( 'business.city'), 'required' ]); !!}
+                        {!! Form::text('city', 'Baguio City', ['class' => 'form-control', 'placeholder' => __( 'business.city'), 'required' ]); !!}
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('zip_code', __( 'business.zip_code' ) . ':*') !!}
-                        {!! Form::text('zip_code', null, ['class' => 'form-control', 'placeholder' => __( 'business.zip_code'), 'required' ]); !!}
+                        {!! Form::text('zip_code', '2601', ['class' => 'form-control', 'placeholder' => __( 'business.zip_code'), 'required' ]); !!}
                     </div>
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('state', __( 'business.state' ) . ':*') !!}
-                        {!! Form::text('state', null, ['class' => 'form-control', 'placeholder' => __( 'business.state'), 'required' ]); !!}
+                        {!! Form::text('state', 'Side', ['class' => 'form-control', 'placeholder' => __( 'business.state'), 'required' ]); !!}
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('country', __( 'business.country' ) . ':*') !!}
-                        {!! Form::text('country', null, ['class' => 'form-control', 'placeholder' => __( 'business.country'), 'required' ]); !!}
+                        {!! Form::text('country', 'Philippines', ['class' => 'form-control', 'placeholder' => __( 'business.country'), 'required' ]); !!}
                     </div>
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('mobile', __( 'business.mobile' ) . ':') !!}
-                        {!! Form::text('mobile', null, ['class' => 'form-control', 'placeholder' => __( 'business.mobile')]); !!}
+                        {!! Form::text('mobile', 'Mobile', ['class' => 'form-control', 'placeholder' => __( 'business.mobile')]); !!}
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('alternate_number', __( 'business.alternate_number' ) . ':') !!}
-                        {!! Form::text('alternate_number', null, ['class' => 'form-control', 'placeholder' => __( 'business.alternate_number')]); !!}
+                        {!! Form::text('alternate_number', 'Alternate contact number', ['class' => 'form-control', 'placeholder' => __( 'business.alternate_number')]); !!}
                     </div>
                 </div>
                 <div class="clearfix"></div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('email', __( 'business.email' ) . ':') !!}
-                        {!! Form::email('email', null, ['class' => 'form-control', 'placeholder' => __( 'business.email')]); !!}
+                        {!! Form::email('email', 'Email', ['class' => 'form-control', 'placeholder' => __( 'business.email')]); !!}
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
                         {!! Form::label('website', __( 'lang_v1.website' ) . ':') !!}
-                        {!! Form::text('website', null, ['class' => 'form-control', 'placeholder' => __( 'lang_v1.website')]); !!}
+                        {!! Form::text('website', 'Website', ['class' => 'form-control', 'placeholder' => __( 'lang_v1.website')]); !!}
                     </div>
                 </div>
                 <div class="clearfix"></div>

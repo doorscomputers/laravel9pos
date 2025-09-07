@@ -1464,6 +1464,40 @@ class ProductUtil extends Util
     }
 
     /**
+     * Initialize location stock with zero quantity for a product variation
+     * Used when products are created centrally and need location-specific stock entries
+     *
+     * @param  int  $location_id
+     * @param  int  $product_id
+     * @param  int  $variation_id
+     * @param  float  $quantity
+     * @return void
+     */
+    public function initializeLocationStock($location_id, $product_id, $variation_id, $quantity = 0)
+    {
+        // Check if the variation location details already exist
+        $existing = VariationLocationDetails::where('location_id', $location_id)
+                                          ->where('product_id', $product_id)
+                                          ->where('variation_id', $variation_id)
+                                          ->first();
+
+        if (!$existing) {
+            // Get the product variation details for product_variation_id
+            $variation = Variation::where('id', $variation_id)->first();
+            
+            if ($variation) {
+                VariationLocationDetails::create([
+                    'product_id' => $product_id,
+                    'product_variation_id' => $variation->product_variation_id,
+                    'variation_id' => $variation_id,
+                    'location_id' => $location_id,
+                    'qty_available' => $quantity,
+                ]);
+            }
+        }
+    }
+
+    /**
      * Adjusts stock over selling with purchases, opening stocks andstock transfers
      * Also maps with respective sells
      *

@@ -3,11 +3,12 @@
 @php
     $api_key = env('GOOGLE_MAP_API_KEY');
 @endphp
+@section('css')
+@include('layouts.partials.form_responsive_css')
 @if (!empty($api_key))
-    @section('css')
-        @include('contact.partials.google_map_styles')
-    @endsection
+    @include('contact.partials.google_map_styles')
 @endif
+@endsection
 @section('content')
     <!-- Content Header (Page header) -->
     <section class="content-header">

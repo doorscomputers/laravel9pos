@@ -1029,6 +1029,10 @@
     </style>
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
     <script src="{{ asset('js/home.js?v=' . $asset_v) }}"></script>
     <script src="{{ asset('js/payment.js?v=' . $asset_v) }}"></script>

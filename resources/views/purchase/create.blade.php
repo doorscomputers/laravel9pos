@@ -75,15 +75,23 @@
 					$search_disable = false; 
 				@endphp
 			@else
-				@php $default_location = null;
-				$search_disable = true;
+				@php 
+					// Use auto-selected location if user has limited permissions, otherwise null
+					$default_location = $auto_select_location ?? null;
+					$search_disable = true;
 				@endphp
 			@endif
 			<div class="col-sm-3">
 				<div class="form-group">
 					{!! Form::label('location_id', __('purchase.business_location').':*') !!}
-					@show_tooltip(__('tooltip.purchase_location'))
-					{!! Form::select('location_id', $business_locations, $default_location, ['class' => 'form-control select2', 'placeholder' => __('messages.please_select'), 'required'], $bl_attributes); !!}
+					@if($disable_location_selection)
+						@show_tooltip(__('lang_v1.location_auto_selected_based_on_permissions'))
+						{!! Form::text('location_display', $business_locations[$auto_select_location] ?? '', ['class' => 'form-control', 'readonly' => 'readonly', 'disabled' => 'disabled', 'style' => 'background-color: #f5f5f5; cursor: not-allowed;']); !!}
+						{!! Form::hidden('location_id', $auto_select_location); !!}
+					@else
+						@show_tooltip(__('tooltip.purchase_location'))
+						{!! Form::select('location_id', $business_locations, $default_location, ['class' => 'form-control select2', 'placeholder' => __('messages.please_select'), 'required'], $bl_attributes); !!}
+					@endif
 				</div>
 			</div>
 
@@ -587,9 +595,31 @@
 <!-- /.content -->
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 	<script src="{{ asset('js/purchase.js?v=' . $asset_v) }}"></script>
 	<script src="{{ asset('js/product.js?v=' . $asset_v) }}"></script>
+	<style>
+		/* Fix Select2 supplier dropdown text visibility */
+		.select2-search__field {
+			background-color: #ffffff !important;
+			color: #333333 !important;
+		}
+		.select2-dropdown {
+			background-color: #ffffff !important;
+		}
+		.select2-results__option {
+			background-color: #ffffff !important;
+			color: #333333 !important;
+		}
+		.select2-results__option--highlighted[aria-selected] {
+			background-color: #3875d7 !important;
+			color: #ffffff !important;
+		}
+	</style>
 	<script type="text/javascript">
 		$(document).ready( function(){
       		__page_leave_confirmation('#add_purchase_form');

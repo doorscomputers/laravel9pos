@@ -161,9 +161,21 @@ class StockAdjustmentController extends Controller
         }
 
         $business_locations = BusinessLocation::forDropdown($business_id);
+        
+        // Get user's permitted locations to auto-select the location
+        $permitted_locations = auth()->user()->permitted_locations();
+        $default_location = null;
+        $disable_location_selection = false;
+        
+        if ($permitted_locations != 'all' && is_array($permitted_locations) && count($permitted_locations) > 0) {
+            // Auto-select the first permitted location for the user
+            $default_location = $permitted_locations[0];
+            // Disable location selection for users with limited access
+            $disable_location_selection = true;
+        }
 
         return view('stock_adjustment.create')
-                ->with(compact('business_locations'));
+                ->with(compact('business_locations', 'default_location', 'disable_location_selection'));
     }
 
     /**

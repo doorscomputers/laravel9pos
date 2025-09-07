@@ -153,6 +153,13 @@ class AdminSidebarMenu
                                 ['icon' => '', 'active' => request()->segment(1) == 'products' && request()->segment(2) == '']
                             );
                         }
+                        if (auth()->user()->can('product.view_all_branch_stock')) {
+                            $sub->url(
+                                action([\App\Http\Controllers\AllBranchStockController::class, 'index']),
+                                __('lang_v1.all_branch_stock'),
+                                ['icon' => '', 'active' => request()->segment(1) == 'all-branch-stock']
+                            );
+                        }
 
                         if (auth()->user()->can('product.create')) {
                             $sub->url(

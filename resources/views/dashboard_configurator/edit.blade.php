@@ -55,6 +55,10 @@
 
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 
 	<style type="text/css">

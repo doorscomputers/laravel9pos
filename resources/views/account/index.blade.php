@@ -210,6 +210,10 @@
 
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
     <script>
         $(document).ready(function() {

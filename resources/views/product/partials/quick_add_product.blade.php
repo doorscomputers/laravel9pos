@@ -117,10 +117,8 @@
         </div>
         @endif
         @php
+          // Always leave business locations blank so products are created for all branches
           $default_location = null;
-          if(count($business_locations) == 1){
-            $default_location = array_key_first($business_locations->toArray());
-          }
         @endphp
         <div class="col-sm-4">
           <div class="form-group">
@@ -145,13 +143,13 @@
         <div class="col-sm-4">
           <div class="form-group">
             {!! Form::label('tax', __('product.applicable_tax') . ':') !!}
-              {!! Form::select('tax', $taxes, null, ['placeholder' => __('messages.please_select'), 'class' => 'form-control select2'], $tax_attributes); !!}
+              {!! Form::select('tax', $taxes, $vat_tax_id, ['placeholder' => __('messages.please_select'), 'class' => 'form-control select2'], $tax_attributes); !!}
           </div>
         </div>
         <div class="col-sm-4">
           <div class="form-group">
             {!! Form::label('tax_type', __('product.selling_price_tax_type') . ':*') !!}
-              {!! Form::select('tax_type', ['inclusive' => __('product.inclusive'), 'exclusive' => __('product.exclusive')], 'exclusive',
+              {!! Form::select('tax_type', ['inclusive' => __('product.inclusive'), 'exclusive' => __('product.exclusive')], 'inclusive',
               ['class' => 'form-control select2', 'required']); !!}
           </div>
         </div>

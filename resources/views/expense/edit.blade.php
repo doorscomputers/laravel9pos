@@ -112,6 +112,11 @@
 {!! Form::close() !!}
 </section>
 @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 <script type="text/javascript">
   __page_leave_confirmation('#add_expense_form');

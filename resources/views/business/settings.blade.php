@@ -100,6 +100,11 @@
 </section>
 <!-- /.content -->
 @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 <script type="text/javascript">
     __page_leave_confirmation('#bussiness_edit_form');

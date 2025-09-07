@@ -144,6 +144,11 @@
 	{!! Form::close() !!}
 </section>
 @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 	<script src="{{ asset('js/purchase_return.js?v=' . $asset_v) }}"></script>
 	<script type="text/javascript">

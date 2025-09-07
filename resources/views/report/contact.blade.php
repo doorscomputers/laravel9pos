@@ -95,6 +95,10 @@
 
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
     <script src="{{ asset('js/report.js?v=' . $asset_v) }}"></script>
 @endsection

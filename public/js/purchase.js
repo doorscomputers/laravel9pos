@@ -1154,12 +1154,15 @@ $(document).on('change', '#location_id', function() {
     update_table_sr_number();
 });
 
-$(document).on('shown.bs.modal', '.quick_add_product_modal', function(){
+// Disabled: Auto-selection of business location for quick add product
+// This was causing products to be created only for user's assigned location
+// instead of all branches as intended
+/*$(document).on('shown.bs.modal', '.quick_add_product_modal', function(){
     var selected_location = $('#location_id').val();
     if (selected_location) {
         $('.quick_add_product_modal').find('#product_locations').val([selected_location]).trigger("change");
     }
-});
+});*/
 
 function set_supplier_address(data) {
     var address = [];

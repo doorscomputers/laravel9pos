@@ -208,6 +208,11 @@
     </div>
     {!! Form::close() !!}
   @stop
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 <script type="text/javascript">
   $(document).ready(function(){

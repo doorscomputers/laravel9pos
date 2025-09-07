@@ -231,6 +231,10 @@
 <!-- /.content -->
 @endsection
 
+@section('css')
+@include('layouts.partials.form_responsive_css')
+@endsection
+
 @section('javascript')
 	<script src="{{ asset('js/sell_return.js?v=' . $asset_v) }}"></script>
 @endsection

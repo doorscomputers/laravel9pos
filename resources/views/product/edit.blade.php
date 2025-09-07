@@ -111,8 +111,9 @@
 
             <div class="col-sm-4">
               <div class="form-group">
-                {!! Form::label('product_locations', __('business.business_locations') . ':') !!} @show_tooltip(__('lang_v1.product_location_help'))
+                {!! Form::label('product_locations', __('business.business_locations') . ':') !!} @show_tooltip(__('lang_v1.centralized_product_location_help'))
                   {!! Form::select('product_locations[]', $business_locations, $product->product_locations->pluck('id'), ['class' => 'form-control select2', 'multiple', 'id' => 'product_locations']); !!}
+                  <p class="help-block"><i>@lang('lang_v1.centralized_location_help')</i></p>
               </div>
             </div>
 
@@ -383,6 +384,10 @@
 </section>
 <!-- /.content -->
 
+@endsection
+
+@section('css')
+@include('layouts.partials.form_responsive_css')
 @endsection
 
 @section('javascript')

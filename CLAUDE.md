@@ -76,3 +76,24 @@ Multiple payment gateways configured:
 - Multi-language support via `lang/` directory
 - Activity logging via Spatie ActivityLog
 - Background job processing available via Laravel Queue
+
+## Recent Feature Implementations
+
+### VAT Tax Default Settings (2025-09-05)
+**Location**: Product creation forms
+**Files Modified**:
+- `app/Http/Controllers/ProductController.php` - Added VAT tax lookup in `create()` and `quickAdd()` methods
+- `resources/views/product/create.blade.php` - Updated tax defaults
+- `resources/views/product/partials/quick_add_product.blade.php` - Updated tax defaults
+
+**Feature Details**:
+- Automatically selects VAT tax rate as default when creating products
+- Sets "Inclusive" as default for Selling Price Tax Type (instead of "Exclusive")
+- Applies to both "Add New Product" regular form and "Quick Add Product" modal
+- Dynamic VAT lookup: `TaxRate::where('business_id', $business_id)->where('name', 'like', '%VAT%')->first()?->id`
+
+**Implementation Pattern**:
+1. Controller passes `$vat_tax_id` to view
+2. Form uses `$vat_tax_id` as default selected value for tax dropdown
+3. Form uses `'inclusive'` as default for tax_type dropdown
+4. Maintains backward compatibility with duplicate product functionality
