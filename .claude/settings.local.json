@@ -95,7 +95,9 @@
       "mcp__playwright__browser_resize",
       "mcp__playwright__browser_click",
       "Bash(C:/xampp/mysql/bin/mysql.exe:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git push:*)",
+      "Bash(git checkout:*)"
     ],
     "deny": [],
     "ask": []
